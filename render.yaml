@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: vera-ai-engine
+    runtime: docker
+    plan: starter
+    region: singapore
+    healthCheckPath: /v1/healthz
+    numInstances: 1
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: VERA_TEAM_NAME
+        value: "vera-ai-engine"
+      - key: VERA_TEAM_MEMBERS
+        value: "Akshat"
+      - key: VERA_CONTACT_EMAIL
+        value: "team@vera-ai-engine.dev"
+      - key: VERA_VERSION
+        value: "1.0.0"
+      - key: VERA_TICK_DEADLINE_S
+        value: "11.0"
+      - key: VERA_REPLY_DEADLINE_S
+        value: "11.0"
+      - key: VERA_LLM_TIMEOUT_S
+        value: "7.5"
+      - key: VERA_LLM_CONCURRENCY
+        value: "6"
+      - key: VERA_LLM_PROVIDER
+        sync: false
+      - key: VERA_LLM_API_KEY
+        sync: false
+      - key: VERA_LLM_MODEL
+        sync: false

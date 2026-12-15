@@ -1,0 +1,1 @@
+web: PYTHONPATH=src uvicorn vera.app:app --host 0.0.0.0 --port ${PORT:-8080} --workers 1

@@ -1,0 +1,35 @@
+app = "vera-ai-engine"
+primary_region = "bom"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  PYTHONPATH = "/app/src"
+  VERA_TEAM_NAME = "vera-ai-engine"
+  VERA_VERSION = "1.0.0"
+  VERA_TICK_DEADLINE_S = "11.0"
+  VERA_REPLY_DEADLINE_S = "11.0"
+  VERA_LLM_TIMEOUT_S = "7.5"
+  VERA_LLM_CONCURRENCY = "6"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/v1/healthz"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512
